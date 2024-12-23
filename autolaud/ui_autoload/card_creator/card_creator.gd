@@ -48,3 +48,5 @@ func _add_link()->void:
 	new_link.set_links(cards[0],cards[1])
 	link_stocker.add_child(new_link)
 	hide()
+	CardToolManager.is_selecting_two_card = false
+	cards.clear()

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4lnmhvpt0p24"]
+
+[ext_resource type="Script" path="res://component/link_destruction/del_link.gd" id="1_aj1da"]
+
+[node name="Del_link" type="Button"]
+visible = false
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Del link"
+script = ExtResource("1_aj1da")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

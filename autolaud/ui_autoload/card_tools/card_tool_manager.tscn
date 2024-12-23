@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bkgjxcr6a8do6"]
+[gd_scene load_steps=5 format=3 uid="uid://bkgjxcr6a8do6"]
 
 [ext_resource type="Script" path="res://autolaud/ui_autoload/card_tools/card_tool_manager.gd" id="1_fuapo"]
 [ext_resource type="PackedScene" uid="uid://b2o8qtrhtk667" path="res://autolaud/ui_autoload/card_tools/card_scaler.tscn" id="2_iokab"]
 [ext_resource type="PackedScene" uid="uid://hq8bb8dfxehw" path="res://autolaud/ui_autoload/card_tools/card_movement.tscn" id="3_5sj3y"]
+[ext_resource type="PackedScene" uid="uid://d1thjxq4cl4he" path="res://autolaud/ui_autoload/card_tools/card_del.tscn" id="4_i3ff7"]
 
 [node name="Card_tool_Manager" type="Control"]
 visible = false
@@ -23,3 +24,10 @@ offset_left = 0.0
 offset_top = -304.0
 offset_right = 136.0
 offset_bottom = -176.0
+
+[node name="card_del" parent="." instance=ExtResource("4_i3ff7")]
+layout_mode = 1
+offset_left = 152.0
+offset_top = 112.0
+offset_right = 152.0
+offset_bottom = 112.0

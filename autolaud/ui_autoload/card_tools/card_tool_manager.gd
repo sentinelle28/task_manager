@@ -21,13 +21,15 @@ func _normal_procedure(card:CardTemplate)->void:
 		last_card = card
 		_reset_tool()
 	elif card == last_card:
-		last_card = null
-		hide()
+		_stop()
 		
 func _process(_delta: float) -> void:
 	if last_card != null:
 		global_position = last_card.get_anchor()
 
+func _stop()->void:
+	last_card = null
+	hide()
 
 func _reset_tool()->void:
 	for child in get_children():

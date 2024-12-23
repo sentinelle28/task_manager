@@ -15,3 +15,5 @@ func _draw() -> void:
 func _process(_delta: float) -> void:
 	queue_redraw()
 	
+func get_middle_point()->Vector2:
+	return (link_1.global_position+link_2.global_position)/2
