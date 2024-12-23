@@ -1,16 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6ehhokoqixdm"]
+[gd_scene load_steps=3 format=3 uid="uid://c6ehhokoqixdm"]
 
-[ext_resource type="PackedScene" uid="uid://dtkp72h3a5cre" path="res://component/user/user.tscn" id="1_vh5vv"]
 [ext_resource type="PackedScene" uid="uid://5xlhn3qjdfvw" path="res://component/user/user_cam.tscn" id="2_6sww1"]
 [ext_resource type="PackedScene" uid="uid://c537t48mxpw5t" path="res://component/card/card_template/card_template.tscn" id="3_44cqy"]
 
 [node name="canvas" type="Node2D"]
 
-[node name="user" parent="." instance=ExtResource("1_vh5vv")]
-position = Vector2(565, 354)
-
-[node name="user_cam" parent="." node_paths=PackedStringArray("user") instance=ExtResource("2_6sww1")]
-user = NodePath("../user")
+[node name="user_cam" parent="." instance=ExtResource("2_6sww1")]
 
 [node name="card_template" parent="." instance=ExtResource("3_44cqy")]
-position = Vector2(-263, 538)
+position = Vector2(146, 105)

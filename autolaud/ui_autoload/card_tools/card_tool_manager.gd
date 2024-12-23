@@ -10,6 +10,9 @@ func _inspect_card(card:CardTemplate)->void:
 		global_position = card.get_anchor()
 		last_card = card
 		_reset_tool()
+	elif card == last_card:
+		last_card = null
+		hide()
 		
 		
 func _process(_delta: float) -> void:

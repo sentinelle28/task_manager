@@ -1,6 +1,5 @@
 extends Camera2D
 
-@export var user:User
 var last_pos:Vector2
 
 @export_group("movement")
@@ -8,9 +7,6 @@ var last_pos:Vector2
 @export var strenght_multiplicator:float = 3
 var is_moving:bool = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	global_position = user.get_pos()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
