@@ -20,7 +20,7 @@ func _process(_delta: float) -> void:
 	
 	
 func _move()->void:
-	"""This functiont take care of the smooth draging movement of the player
+	"""This functiont take care of the smooth draging movement of the user
 	camera
 	arg:None
 	return: void
