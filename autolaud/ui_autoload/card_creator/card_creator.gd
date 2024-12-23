@@ -25,6 +25,7 @@ func _creation_input()->void:
 	if Input.is_action_just_pressed("create"):
 		_activate()
 	
+	
 
 
 func _on_card_button_pressed() -> void:

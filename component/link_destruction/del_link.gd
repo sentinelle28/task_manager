@@ -10,11 +10,11 @@ func _process(_delta: float) -> void:
 
 func _queue_del()->void:
 	if Input.is_action_just_pressed("del"):
-		is_waiting_del = true
+		is_waiting_del = not is_waiting_del
+		visible = not visible
 
 func _sort()->void:
 	if link_stocker.get_child_count() > 0 and is_waiting_del:
-		show()
 		_custom_sort()
 		global_position = link_stocker.get_child(0).get_middle_point()
 		

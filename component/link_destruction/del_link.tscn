@@ -6,7 +6,7 @@
 visible = false
 offset_right = 8.0
 offset_bottom = 8.0
-text = "Del link"
+text = "X"
 script = ExtResource("1_aj1da")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
