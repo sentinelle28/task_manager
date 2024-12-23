@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://c537t48mxpw5t"]
+
+[ext_resource type="Script" path="res://component/card/card_template/card_template.gd" id="1_h3u3m"]
+[ext_resource type="PackedScene" uid="uid://ctu68injwd2s" path="res://component/card/card_body/card_body.tscn" id="1_ik3qa"]
+[ext_resource type="PackedScene" uid="uid://cor2ifhm435ce" path="res://component/card/card_hitbox/card_hitbox.tscn" id="2_wrae8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o03xx"]
+size = Vector2(48, 48)
+
+[node name="card_template" type="Node2D"]
+script = ExtResource("1_h3u3m")
+
+[node name="card_body" parent="." instance=ExtResource("1_ik3qa")]
+anchors_preset = 0
+
+[node name="ref" type="Control" parent="card_body"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="card_hitbox" parent="." instance=ExtResource("2_wrae8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="card_hitbox"]
+shape = SubResource("RectangleShape2D_o03xx")

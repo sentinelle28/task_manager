@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2o8qtrhtk667"]
+
+[ext_resource type="Script" path="res://autolaud/ui_autoload/card_tools/card_scaler.gd" id="1_ju4kl"]
+[ext_resource type="Texture2D" uid="uid://g6y75v8t645d" path="res://icon.svg" id="1_vdbj6"]
+
+[node name="card_tool" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
+script = ExtResource("1_ju4kl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(56, 56)
+scale = Vector2(0.8125, 0.8125)
+texture = ExtResource("1_vdbj6")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
