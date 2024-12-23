@@ -1,6 +1,6 @@
 extends Node2D
 
-
+class_name Link
 @export var link_1:CardTemplate
 @export var link_2:CardTemplate
 

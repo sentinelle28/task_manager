@@ -4,6 +4,9 @@ extends Panel
 @export var link_prefab:PackedScene
 @export var card_stocker:Node2D
 @export var link_stocker:Node2D
+
+var cards:Array[CardTemplate] = []
+
 func _update_card_stocker(node:Node2D)->void:
 	card_stocker = node
 
@@ -32,4 +35,16 @@ func _on_card_button_pressed() -> void:
 
 
 func _on_link_pressed() -> void:
-	pass # Replace with function body.
+	CardToolManager.is_selecting_two_card = true
+
+func _add_link_anchor(card:CardTemplate)->void:
+	if len(cards) != 2 and not card in cards:
+		cards.append(card)
+		if len(cards) == 2:
+			_add_link()
+
+func _add_link()->void:
+	var new_link:Link = link_prefab.instantiate()
+	new_link.set_links(cards[0],cards[1])
+	link_stocker.add_child(new_link)
+	hide()
