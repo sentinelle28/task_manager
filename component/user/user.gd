@@ -15,8 +15,7 @@ func _update_pos()->void:
 func _select_card()->void:
 	if Input.is_action_just_pressed("select"):
 		if current_card != null:
-			CardScaler._inspect_card(current_card)
-			current_card = null
+			CardToolManager._inspect_card(current_card)
 
 
 func get_pos()->Vector2:

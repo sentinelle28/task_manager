@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkgjxcr6a8do6"]
+
+[ext_resource type="Script" path="res://autolaud/ui_autoload/card_tools/card_tool_manager.gd" id="1_fuapo"]
+[ext_resource type="PackedScene" uid="uid://b2o8qtrhtk667" path="res://autolaud/ui_autoload/card_tools/card_scaler.tscn" id="2_iokab"]
+[ext_resource type="PackedScene" uid="uid://hq8bb8dfxehw" path="res://autolaud/ui_autoload/card_tools/card_movement.tscn" id="3_5sj3y"]
+
+[node name="Card_tool_Manager" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fuapo")
+
+[node name="card_tool" parent="." instance=ExtResource("2_iokab")]
+offset_left = 0.0
+offset_top = 96.0
+offset_right = 112.0
+offset_bottom = 208.0
+
+[node name="card_movement" parent="." instance=ExtResource("3_5sj3y")]
+offset_left = 0.0
+offset_top = -128.0
+offset_right = 136.0
+offset_bottom = 0.0

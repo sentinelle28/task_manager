@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ctu68injwd2s"]
 
 [node name="card_body" type="Panel"]
-anchors_preset = -1
 offset_left = -24.0
 offset_top = -24.0
 offset_right = 24.0
