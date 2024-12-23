@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://dr5pld2imwcy1"]
+
+[ext_resource type="Script" path="res://autolaud/ui_autoload/card_creator/card_creator.gd" id="1_nyf5g"]
+[ext_resource type="PackedScene" uid="uid://c537t48mxpw5t" path="res://component/card/card_template/card_template.tscn" id="2_plqs2"]
+
+[node name="CardCreator" type="Panel"]
+visible = false
+offset_right = 128.0
+offset_bottom = 48.0
+script = ExtResource("1_nyf5g")
+card_prefab = ExtResource("2_plqs2")
+
+[node name="card_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 51.0
+offset_bottom = 39.0
+text = "card"
+
+[node name="link" type="Button" parent="."]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 8.0
+offset_right = 113.0
+offset_bottom = 39.0
+text = "Link"
+
+[connection signal="pressed" from="card_button" to="." method="_on_card_button_pressed"]
+[connection signal="pressed" from="link" to="." method="_on_link_pressed"]

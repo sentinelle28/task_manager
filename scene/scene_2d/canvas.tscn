@@ -1,11 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://c6ehhokoqixdm"]
+[gd_scene load_steps=4 format=3 uid="uid://c6ehhokoqixdm"]
 
+[ext_resource type="Script" path="res://scene/scene_2d/canvas.gd" id="1_ap7co"]
 [ext_resource type="PackedScene" uid="uid://5xlhn3qjdfvw" path="res://component/user/user_cam.tscn" id="2_6sww1"]
 [ext_resource type="PackedScene" uid="uid://c537t48mxpw5t" path="res://component/card/card_template/card_template.tscn" id="3_44cqy"]
 
 [node name="canvas" type="Node2D"]
+script = ExtResource("1_ap7co")
 
 [node name="user_cam" parent="." instance=ExtResource("2_6sww1")]
 
-[node name="card_template" parent="." instance=ExtResource("3_44cqy")]
+[node name="card_stocker" type="Node2D" parent="."]
+
+[node name="card_template" parent="card_stocker" instance=ExtResource("3_44cqy")]
 position = Vector2(146, 105)

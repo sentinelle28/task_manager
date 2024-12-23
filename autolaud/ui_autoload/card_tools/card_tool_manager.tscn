@@ -14,12 +14,12 @@ script = ExtResource("1_fuapo")
 
 [node name="card_tool" parent="." instance=ExtResource("2_iokab")]
 offset_left = 0.0
-offset_top = 96.0
+offset_top = 72.0
 offset_right = 112.0
-offset_bottom = 208.0
+offset_bottom = 184.0
 
 [node name="card_movement" parent="." instance=ExtResource("3_5sj3y")]
 offset_left = 0.0
-offset_top = -128.0
+offset_top = -304.0
 offset_right = 136.0
-offset_bottom = 0.0
+offset_bottom = -176.0

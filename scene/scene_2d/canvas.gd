@@ -1,0 +1,6 @@
+extends Node2D
+
+
+func _ready() -> void:
+	CardCreator._update_card_stocker($card_stocker)
+	
