@@ -1,9 +1,15 @@
 extends Panel
 
 @export var card_prefab:PackedScene
+@export var link_prefab:PackedScene
 @export var card_stocker:Node2D
+@export var link_stocker:Node2D
 func _update_card_stocker(node:Node2D)->void:
 	card_stocker = node
+
+func _update_link_stocker(node:Node2D)->void:
+	link_stocker = node
+
 
 func _activate()->void:
 	show()
