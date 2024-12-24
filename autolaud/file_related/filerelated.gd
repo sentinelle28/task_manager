@@ -1,0 +1,9 @@
+extends Node
+
+var file_path:String
+
+func _set_file_path(value:String)->void:
+	file_path = value
+	
+func get_file_path()->String:
+	return file_path
