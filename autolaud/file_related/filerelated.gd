@@ -1,6 +1,6 @@
 extends Node
 
-var file_path:String
+var file_path:String = "user://canvas.save"
 
 func _set_file_path(value:String)->void:
 	file_path = value

@@ -30,3 +30,5 @@ grow_vertical = 2
 
 [connection signal="mouse_entered" from="card_body" to="." method="_on_card_body_mouse_entered"]
 [connection signal="mouse_exited" from="card_body" to="." method="_on_card_body_mouse_exited"]
+
+[editable path="card_body"]

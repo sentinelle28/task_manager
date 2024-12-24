@@ -1,8 +1,9 @@
 extends Node2D
 
 class_name CardTemplate
-
 var is_mouse_in:bool = false
+@export var text:String
+
 func get_anchor()->Vector2:
 	return $card_body/ref.global_position
 	
@@ -11,16 +12,20 @@ func get_middle()->Vector2:
 
 func _process(_delta: float) -> void:
 	_inspect()
+	text = get_text()
 	
 func _inspect()->void:
 	if Input.is_action_just_pressed("select") and is_mouse_in:
 		CardToolManager._inspect_card(self)
 		
-
+func get_text()->String:
+	return $card_body/TextEdit.text
+	
+func _set_text(new_text:String)->void:
+	$card_body/TextEdit.text = new_text
 
 func _on_card_body_mouse_entered() -> void:
 	is_mouse_in = true
-
 
 func _on_card_body_mouse_exited() -> void:
 	is_mouse_in = false

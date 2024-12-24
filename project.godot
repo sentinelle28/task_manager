@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 UserInputStats="*res://autolaud/stat/user_input_stats.gd"
 CardToolManager="*res://autolaud/ui_autoload/card_tools/card_tool_manager.tscn"
 CardCreator="*res://autolaud/ui_autoload/card_creator/card_creator.tscn"
+Filerelated="*res://autolaud/file_related/filerelated.gd"
 
 [display]
 
