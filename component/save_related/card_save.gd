@@ -1,7 +1,7 @@
 extends Node
 
 class_name CardSave
-var id:int
-var card_pos:Vector2
-var card_scale:Vector2
-var card_content:String
+@export var id:int
+@export var card_pos:Vector2
+@export var card_scale:Vector2
+@export var card_content:String

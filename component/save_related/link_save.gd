@@ -1,5 +1,5 @@
 extends Node
 
 class_name LinkSave
-var link_1:int
-var link_2:int
+@export var link_1:int
+@export var link_2:int

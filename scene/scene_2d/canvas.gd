@@ -11,7 +11,6 @@ var array_of_link:Array[LinkSave] = []
 func _ready() -> void:
 	CardCreator._update_card_stocker($card_stocker)
 	CardCreator._update_link_stocker($link_stocker)
-	_load()
 
 
 func _save()->void:
@@ -23,6 +22,7 @@ func _save()->void:
 	
 func _load()->void:
 	if FileAccess.file_exists(Filerelated.get_file_path()):
+		_del_board()
 		var file:FileAccess = FileAccess.open(Filerelated.get_file_path(),FileAccess.READ)
 		array_of_card = file.get_var(true)
 		array_of_link = file.get_var(true)
@@ -32,16 +32,17 @@ func _load()->void:
 func _update_data()->void:
 	for card:CardSave in array_of_card:
 		var new_card:CardTemplate = card_prefab.instantiate()
-		new_card.global_position = card.card_pos
-		new_card.scale = card.new_card_scale
-		new_card._set_text(card.new_card_content)
 		$card_stocker.add_child(new_card)
+		new_card.global_position = card.card_pos
+		new_card.scale = card.card_scale
+		new_card._set_text(card.card_content)
+		
 	
 	for link:LinkSave in array_of_link:
-		var new_link:Link = link.duplicate()
+		var new_link:Link = Link.new()
+		$link_stocker.add_child(new_link)
 		new_link.link_1 = $card_stocker.get_child(link.link_1)
 		new_link.link_2 = $card_stocker.get_child(link.link_2)
-		$card_stocker.add_child(new_link)
 	array_of_card.clear()
 	array_of_link.clear()
 
@@ -51,7 +52,7 @@ func get_cards()->Array[CardSave]:
 		var new_card_save:CardSave = CardSave.new()
 		new_card_save.card_content = elt.get_text()
 		new_card_save.id = elt.get_index()
-		new_card_save.card_scale = elt.scale
+		new_card_save.card_scale = Vector2(elt.scale)
 		new_card_save.card_pos = elt.global_position
 		array.append(new_card_save)
 	return array
@@ -68,3 +69,17 @@ func get_links()->Array[LinkSave]:
 
 func _on_button_pressed() -> void:
 	_save()
+
+
+func _on_button_2_pressed() -> void:
+	_load()
+
+func _del_board()->void:
+	
+	if $card_stocker.get_child_count() > 0:
+		for child:CardTemplate in $card_stocker.get_children():
+			$card_stocker.remove_child(child)
+	
+	if $link_stocker.get_child_count() > 0:
+		for child:Link in $link_stocker.get_children():
+			$link_stocker.remove_child(child)
