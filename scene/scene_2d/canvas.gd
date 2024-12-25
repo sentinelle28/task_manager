@@ -1,10 +1,12 @@
 extends Node2D
 
-var array_of_card:Array[CardTemplate] = []
-var array_of_link:Array[Link] = []
+var array_of_card:Array[CardSave] = []
+var array_of_link:Array[LinkSave] = []
 
 @export var card_prefab:PackedScene
 
+
+	
 
 func _ready() -> void:
 	CardCreator._update_card_stocker($card_stocker)
@@ -28,30 +30,39 @@ func _load()->void:
 		
 
 func _update_data()->void:
-	for card:CardTemplate in array_of_card:
+	for card:CardSave in array_of_card:
 		var new_card:CardTemplate = card_prefab.instantiate()
-		new_card.global_position = card.global_position
-		new_card.scale = card.global_position
-		new_card._set_text(card.text)
+		new_card.global_position = card.card_pos
+		new_card.scale = card.new_card_scale
+		new_card._set_text(card.new_card_content)
 		$card_stocker.add_child(new_card)
-	"""
-	for link:Link in array_of_link:
+	
+	for link:LinkSave in array_of_link:
 		var new_link:Link = link.duplicate()
-		
-		$card_stocker.add_child(new_link)"""
+		new_link.link_1 = $card_stocker.get_child(link.link_1)
+		new_link.link_2 = $card_stocker.get_child(link.link_2)
+		$card_stocker.add_child(new_link)
 	array_of_card.clear()
 	array_of_link.clear()
 
-func get_cards()->Array[CardTemplate]:
-	var array:Array[CardTemplate] = []
+func get_cards()->Array[CardSave]:
+	var array:Array[CardSave] = []
 	for elt:CardTemplate in $card_stocker.get_children():
-		array.append(elt)
+		var new_card_save:CardSave = CardSave.new()
+		new_card_save.card_content = elt.get_text()
+		new_card_save.id = elt.get_index()
+		new_card_save.card_scale = elt.scale
+		new_card_save.card_pos = elt.global_position
+		array.append(new_card_save)
 	return array
 	
-func get_links()->Array[Link]:
-	var array:Array[Link] = []
+func get_links()->Array[LinkSave]:
+	var array:Array[LinkSave] = []
 	for elt:Link in $link_stocker.get_children():
-		array.append(elt)
+		var new_link_save:LinkSave = LinkSave.new()
+		new_link_save.link_1 = elt.link_1.get_index()
+		new_link_save.link_2 = elt.link_2.get_index()
+		array.append(new_link_save)
 	return array
 
 
