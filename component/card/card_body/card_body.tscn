@@ -1,19 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://ctu68injwd2s"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fkd08"]
-bg_color = Color(0.991164, 0.991164, 0.991164, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[ext_resource type="StyleBox" uid="uid://lsoi65awts8m" path="res://asset/theme/card_body.tres" id="1_a8frt"]
 
 [sub_resource type="Theme" id="Theme_oclpc"]
-Panel/styles/panel = SubResource("StyleBoxFlat_fkd08")
+Panel/styles/panel = ExtResource("1_a8frt")
 
 [sub_resource type="Theme" id="Theme_vvmj8"]
 TextEdit/colors/background_color = Color(1, 1, 1, 1)

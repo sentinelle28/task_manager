@@ -11,6 +11,7 @@ var array_of_link:Array[LinkSave] = []
 func _ready() -> void:
 	CardCreator._update_card_stocker($card_stocker)
 	CardCreator._update_link_stocker($link_stocker)
+	DelLink._upload_link_stocker($link_stocker)
 
 
 func _save()->void:

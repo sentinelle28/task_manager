@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3 uid="uid://cil0s4pcai7qx"]
+
+[ext_resource type="Script" path="res://autolaud/tool_menu/tool_menu.gd" id="1_lypxe"]
+
+[node name="ToolMenu" type="CanvasLayer"]
+script = ExtResource("1_lypxe")
+
+[node name="OpenMenu" type="Panel" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="OpenButton" type="Button" parent="OpenMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = ">"
+flat = true
+
+[node name="ToolMenu" type="Panel" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 712.0
+grow_vertical = 0
+
+[node name="SelectTool" type="Button" parent="ToolMenu"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 54.0
+offset_bottom = 15.5
+grow_vertical = 2
+text = "Select"
+
+[node name="EditButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 4.5
+offset_right = 102.0
+offset_bottom = 35.5
+text = "Edit"
+
+[node name="MoveButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 4.5
+offset_right = 163.0
+offset_bottom = 35.5
+text = "Move"
+
+[node name="ScaleButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 4.5
+offset_right = 224.0
+offset_bottom = 35.5
+text = "Scale"
+
+[node name="CreateLinkButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 232.0
+offset_top = 4.5
+offset_right = 308.0
+offset_bottom = 35.5
+text = "New link"
+
+[node name="CreateCardButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 4.5
+offset_right = 404.0
+offset_bottom = 35.5
+text = "New Card"
+
+[node name="DelLinkButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 4.5
+offset_right = 482.0
+offset_bottom = 35.5
+text = "Del link"
+
+[node name="DelCardButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 4.5
+offset_right = 568.0
+offset_bottom = 35.5
+text = "Del card"
+
+[node name="SaveButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 4.5
+offset_right = 628.0
+offset_bottom = 35.5
+text = "Save"
+
+[node name="LoadButton" type="Button" parent="ToolMenu"]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 4.5
+offset_right = 686.0
+offset_bottom = 35.5
+text = "Load"
+
+[node name="CloseBUtton" type="Button" parent="ToolMenu"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "<"
+
+[connection signal="pressed" from="OpenMenu/OpenButton" to="." method="_on_open_button_pressed"]
+[connection signal="pressed" from="ToolMenu/CreateLinkButton" to="." method="_on_create_link_button_pressed"]
+[connection signal="pressed" from="ToolMenu/CreateCardButton" to="." method="_on_create_card_button_pressed"]
+[connection signal="pressed" from="ToolMenu/DelLinkButton" to="." method="_on_del_link_button_pressed"]
+[connection signal="pressed" from="ToolMenu/CloseBUtton" to="." method="_on_close_b_utton_pressed"]

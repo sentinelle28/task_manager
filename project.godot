@@ -18,8 +18,10 @@ config/icon="res://icon.svg"
 
 UserInputStats="*res://autolaud/stat/user_input_stats.gd"
 CardToolManager="*res://autolaud/ui_autoload/card_tools/card_tool_manager.tscn"
-CardCreator="*res://autolaud/ui_autoload/card_creator/card_creator.tscn"
 Filerelated="*res://autolaud/file_related/filerelated.gd"
+CardCreator="*res://autolaud/ui_autoload/card_creator/card_creator.gd"
+ToolMenu="*res://autolaud/tool_menu/tool_menu.tscn"
+DelLink="*res://autolaud/link_destruction/del_link.tscn"
 
 [display]
 
