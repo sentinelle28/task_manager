@@ -1,7 +1,6 @@
 extends Node2D
 
 var inspected_card:CardTemplate
-var is_dragging:bool = false
 var can_drag:bool = false
 
 func _ready() -> void:
@@ -21,17 +20,12 @@ func _process(_delta: float) -> void:
 
 
 func _move()->void:
-	if Input.is_action_pressed("select"):
+	if Input.is_action_pressed("select") and CardSelector.selected_card():
 		if not CardSelector.is_locked:
 			_inspect_card()
 		
-		if inspected_card!=null: 
-			is_dragging = true
-			inspected_card.global_position = get_global_mouse_position()
-		elif is_dragging:
-			inspected_card.global_position = get_global_mouse_position()
+		inspected_card.global_position = get_global_mouse_position()
 		
 	elif Input.is_action_just_released("select"):
 		CardSelector._change_lock(false)
-		is_dragging = false
-		inspected_card = null
+		CardSelector._reset_card()

@@ -18,3 +18,9 @@ func _del_card()->void:
 
 func _change_lock(value:bool)->void:
 	is_locked = value
+
+func _reset_card()->void:
+	inspected_card = null
+	
+func selected_card()->bool:
+	return inspected_card != null

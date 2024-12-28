@@ -4,16 +4,19 @@ extends Node2D
 
 
 var cards:Array[CardTemplate] = []
-
 var is_waiting_for_card:bool = false
+var is_waiting_to_place_card:bool = false
 
 func _ready() -> void:
 	CardSelector.connect("card_selected",_add_link_anchor)
-	
+func _queue_card()->void:
+	is_waiting_to_place_card = true
+
 func _create_card()->void:
 	var new_child:CardTemplate = card_prefab.instantiate()
 	new_child.global_position = get_global_mouse_position()
 	ImportantObject.get_card_stocker().add_child(new_child)
+	is_waiting_to_place_card = false
 
 func _create_link()->void:
 	is_waiting_for_card = true
@@ -34,4 +37,10 @@ func _add_link()->void:
 
 func _reset()->void:
 	is_waiting_for_card = false
+	is_waiting_to_place_card = false
 	cards.clear()
+
+func _process(_delta: float) -> void:
+	if is_waiting_to_place_card:
+		if Input.is_action_just_pressed("select"):
+			_create_card()

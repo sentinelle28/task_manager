@@ -8,5 +8,7 @@ func _ready() -> void:
 func _change_edit_property()->void:
 	if ToolMenu.get_current_tool() == 1:
 		$TextEdit.editable = true
+		$TextEdit.mouse_filter = MouseFilter.MOUSE_FILTER_STOP
 	else:
 		$TextEdit.editable = false
+		$TextEdit.mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
