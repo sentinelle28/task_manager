@@ -136,7 +136,14 @@ grow_vertical = 2
 text = "<"
 
 [connection signal="pressed" from="OpenMenu/OpenButton" to="." method="_on_open_button_pressed"]
+[connection signal="pressed" from="ToolMenu/SelectTool" to="." method="_on_select_tool_pressed"]
+[connection signal="pressed" from="ToolMenu/EditButton" to="." method="_on_edit_button_pressed"]
+[connection signal="pressed" from="ToolMenu/MoveButton" to="." method="_on_move_button_pressed"]
+[connection signal="pressed" from="ToolMenu/ScaleButton" to="." method="_on_scale_button_pressed"]
 [connection signal="pressed" from="ToolMenu/CreateLinkButton" to="." method="_on_create_link_button_pressed"]
 [connection signal="pressed" from="ToolMenu/CreateCardButton" to="." method="_on_create_card_button_pressed"]
 [connection signal="pressed" from="ToolMenu/DelLinkButton" to="." method="_on_del_link_button_pressed"]
+[connection signal="pressed" from="ToolMenu/DelCardButton" to="." method="_on_del_card_button_pressed"]
+[connection signal="pressed" from="ToolMenu/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="ToolMenu/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="ToolMenu/CloseBUtton" to="." method="_on_close_b_utton_pressed"]

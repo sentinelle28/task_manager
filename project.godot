@@ -17,11 +17,15 @@ config/icon="res://icon.svg"
 [autoload]
 
 UserInputStats="*res://autolaud/stat/user_input_stats.gd"
-CardToolManager="*res://autolaud/ui_autoload/card_tools/card_tool_manager.tscn"
 Filerelated="*res://autolaud/file_related/filerelated.gd"
 CardCreator="*res://autolaud/ui_autoload/card_creator/card_creator.gd"
 ToolMenu="*res://autolaud/tool_menu/tool_menu.tscn"
 DelLink="*res://autolaud/link_destruction/del_link.tscn"
+ImportantObject="*res://autolaud/important_object/important_object.gd"
+CardSelector="*res://autolaud/card_selector/card_selector.gd"
+CardDel="*res://autolaud/ui_autoload/card_tools/card_del.tscn"
+CardMovement="*res://autolaud/ui_autoload/card_tools/card_movement.gd"
+CardScaler="*res://autolaud/ui_autoload/card_tools/card_scaler.gd"
 
 [display]
 

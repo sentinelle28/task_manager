@@ -9,9 +9,9 @@ var array_of_link:Array[LinkSave] = []
 	
 
 func _ready() -> void:
-	CardCreator._update_card_stocker($card_stocker)
-	CardCreator._update_link_stocker($link_stocker)
-	DelLink._upload_link_stocker($link_stocker)
+	ImportantObject._upload_node($card_stocker,$link_stocker)
+	ToolMenu.connect("saving",_save)
+	ToolMenu.connect("loading",_load)
 
 
 func _save()->void:
@@ -68,12 +68,6 @@ func get_links()->Array[LinkSave]:
 	return array
 
 
-func _on_button_pressed() -> void:
-	_save()
-
-
-func _on_button_2_pressed() -> void:
-	_load()
 
 func _del_board()->void:
 	

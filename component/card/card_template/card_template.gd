@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 	
 func _inspect()->void:
 	if Input.is_action_just_pressed("select") and is_mouse_in:
-		CardToolManager._inspect_card(self)
+		CardSelector._upload_new_card(self)
 		
 func get_text()->String:
 	return $card_body/TextEdit.text

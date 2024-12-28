@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cor2ifhm435ce"]
-
-[ext_resource type="Script" path="res://component/card/card_hitbox/card_hitbox.gd" id="1_rwg5v"]
-
-[node name="card_hitbox" type="Area2D"]
-script = ExtResource("1_rwg5v")

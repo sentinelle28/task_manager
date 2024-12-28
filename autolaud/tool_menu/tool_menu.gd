@@ -1,30 +1,72 @@
 extends CanvasLayer
 
+var current_tool:int = 0
+signal change_tool
+signal saving
+signal loading
 
 func _on_open_button_pressed() -> void:
 	$OpenMenu.hide()
 	$ToolMenu.show()
 	
-
-
-
 func _on_close_b_utton_pressed() -> void:
 	$OpenMenu.show()
 	$ToolMenu.hide()
 
 
 func _on_create_link_button_pressed() -> void:
+	_change_tool(4)
 	CardCreator._create_link()
 
 
 func _on_create_card_button_pressed() -> void:
+	_change_tool(5)
 	CardCreator._create_card()
+	
 
 
 func _on_del_link_button_pressed() -> void:
+	_change_tool(6)
 	DelLink._queue_del()
+	
 	
 func _reset_tool()->void:
 	DelLink._reset()
 	CardCreator._reset()
 	
+
+
+func _on_edit_button_pressed() -> void:
+	_change_tool(1)
+
+
+func _on_move_button_pressed() -> void:
+	_change_tool(2)
+
+
+func _on_scale_button_pressed() -> void:
+	_change_tool(3)
+
+
+func _on_del_card_button_pressed() -> void:
+	_change_tool(7)
+
+
+func _on_save_button_pressed() -> void:
+	_change_tool(8)
+
+
+func _on_load_button_pressed() -> void:
+	_change_tool(9)
+
+
+func _on_select_tool_pressed() -> void:
+	_change_tool(0)
+
+func _change_tool(value:int)->void:
+	_reset_tool()
+	current_tool = value
+	emit_signal("change_tool")
+
+func get_current_tool()->int:
+	return current_tool

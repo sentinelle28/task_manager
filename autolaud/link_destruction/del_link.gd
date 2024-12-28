@@ -4,13 +4,15 @@ extends Button
 
 var is_waiting_del:bool = false
 
+func _ready() -> void:
+	ToolMenu.connect("change_tool",_change_tool)
+
 func _upload_link_stocker(new_link_stocker:Node2D)->void:
 	link_stocker = new_link_stocker
 
-
-func _queue_del()->void:
-	is_waiting_del = not is_waiting_del
-	visible = not visible
+func _change_tool()->void:
+	is_waiting_del = ToolMenu.get_current_tool() == 6
+	visible = is_waiting_del
 
 func _sort()->void:
 	if link_stocker.get_child_count() > 0 and is_waiting_del:
