@@ -4,31 +4,58 @@ var array_of_card:Array[CardSave] = []
 var array_of_link:Array[LinkSave] = []
 
 @export var card_prefab:PackedScene
-
+var is_queued_for_loading:bool = false
+var is_queued_for_saving:bool = false
 
 	
 
 func _ready() -> void:
 	ImportantObject._upload_node($card_stocker,$link_stocker)
-	ToolMenu.connect("saving",_save)
-	ToolMenu.connect("loading",_load)
+	ToolMenu.connect("saving",_init_save)
+	ToolMenu.connect("loading",_init_load)
+	Filerelated.connect("change_path",_confirmed_save_or_loading)
+	GlobalFileDialog.connect("canceled",_cancel_save_or_loading)
 
+func _init_save()->void:
+	GlobalFileDialog._show_with_text("Save a file")
+	GlobalFileDialog._set_saving()
+	is_queued_for_saving = true
+	
+func _init_load()->void:
+	GlobalFileDialog._show_with_text("Load a file")
+	GlobalFileDialog._set_loading()
+	is_queued_for_loading = true
+
+func _confirmed_save_or_loading()->void:
+	if is_queued_for_loading:
+		is_queued_for_loading = false
+		_load()
+	elif is_queued_for_saving:
+		is_queued_for_saving = false
+		_save()
+
+func _cancel_save_or_loading()->void:
+	is_queued_for_loading = false
+	is_queued_for_saving = false
 
 func _save()->void:
 	var file:FileAccess = FileAccess.open(Filerelated.get_file_path(),FileAccess.WRITE)
+	
 	array_of_card = get_cards()
 	array_of_link = get_links()
 	file.store_var(array_of_card,true)
 	file.store_var(array_of_link,true)
 	
 func _load()->void:
-	if FileAccess.file_exists(Filerelated.get_file_path()):
+	if is_file_valid():
 		_del_board()
 		var file:FileAccess = FileAccess.open(Filerelated.get_file_path(),FileAccess.READ)
 		array_of_card = file.get_var(true)
 		array_of_link = file.get_var(true)
 		_update_data()
 		
+func is_file_valid()->bool:
+	return FileAccess.file_exists(Filerelated.get_file_path())
 
 func _update_data()->void:
 	for card:CardSave in array_of_card:
