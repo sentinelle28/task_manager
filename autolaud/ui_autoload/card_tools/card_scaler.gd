@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 
 
 func _scale()->void:
-	if Input.is_action_pressed("select") and CardSelector.selected_card():
+	if Input.is_action_pressed("select") and CardSelector.has_selected_card():
 		if not CardSelector.is_locked:
 			_inspect_card()
 			last_pos = get_global_mouse_position()

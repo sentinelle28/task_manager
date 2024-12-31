@@ -17,7 +17,7 @@ func _upload_new_card(new_card:CardTemplate)->void:
 
 func get_current_card()->CardTemplate:
 	return inspected_card
-	
+
 func _del_card()->void:
 	inspected_card.queue_free()
 	inspected_card = null
