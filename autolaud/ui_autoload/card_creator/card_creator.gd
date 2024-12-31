@@ -32,7 +32,8 @@ func _add_link_anchor(card:CardTemplate)->void:
 
 func _add_link()->void:
 	var new_link:Link = Link.new()
-	new_link.set_links(cards[0],cards[1])
+	new_link._set_links(cards[0],cards[1])
+	new_link._set_color(ToolMenu.get_current_color())
 	ImportantObject.get_link_stocker().add_child(new_link)
 	is_waiting_for_card = false
 	cards.clear()

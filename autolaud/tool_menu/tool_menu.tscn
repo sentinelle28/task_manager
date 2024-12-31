@@ -126,6 +126,7 @@ offset_top = 8.0
 offset_right = 432.0
 offset_bottom = 48.0
 mouse_filter = 1
+color = Color(1, 1, 1, 1)
 
 [node name="new_panel" type="Panel" parent="."]
 visible = false

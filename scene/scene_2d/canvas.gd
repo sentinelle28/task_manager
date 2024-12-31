@@ -64,6 +64,7 @@ func _update_data()->void:
 		new_card.global_position = card.card_pos
 		new_card.scale = card.card_scale
 		new_card._set_text(card.card_content)
+		new_card._set_color(card.color)
 		
 	
 	for link:LinkSave in array_of_link:
@@ -71,6 +72,7 @@ func _update_data()->void:
 		$link_stocker.add_child(new_link)
 		new_link.link_1 = $card_stocker.get_child(link.link_1)
 		new_link.link_2 = $card_stocker.get_child(link.link_2)
+		new_link.current_color = link.color
 	array_of_card.clear()
 	array_of_link.clear()
 
@@ -82,6 +84,7 @@ func get_cards()->Array[CardSave]:
 		new_card_save.id = elt.get_index()
 		new_card_save.card_scale = Vector2(elt.scale)
 		new_card_save.card_pos = elt.global_position
+		new_card_save.color = elt.get_color()
 		array.append(new_card_save)
 	return array
 	
@@ -91,6 +94,7 @@ func get_links()->Array[LinkSave]:
 		var new_link_save:LinkSave = LinkSave.new()
 		new_link_save.link_1 = elt.link_1.get_index()
 		new_link_save.link_2 = elt.link_2.get_index()
+		new_link_save.color = elt.current_color
 		array.append(new_link_save)
 	return array
 

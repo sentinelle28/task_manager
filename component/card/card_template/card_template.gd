@@ -4,6 +4,12 @@ class_name CardTemplate
 var is_mouse_in:bool = false
 @export var text:String
 
+func _set_color(color:Color)->void:
+	$card_body._set_color(color)
+	
+func get_color()->Color:
+	return $card_body.get_color()
+
 func get_anchor()->Vector2:
 	return $card_body/ref.global_position
 	

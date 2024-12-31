@@ -104,3 +104,6 @@ func _on_tool_menu_mouse_exited() -> void:
 
 func is_interfering()->bool:
 	return is_mouse_in
+
+func get_current_color()->Color:
+	return $ToolMenu/ColorPickerButton.color
