@@ -32,4 +32,5 @@ func has_selected_card()->bool:
 	return inspected_card != null
 
 func _process(_delta: float) -> void:
-	CardMovement._movement_procedure()
+	if ToolMenu.current_tool == 0:
+		CardMovement._movement_procedure()
