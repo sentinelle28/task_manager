@@ -2,6 +2,7 @@ extends Node2D
 
 var inspected_card:CardTemplate
 var can_drag:bool = false
+var shift:Vector2
 
 func _ready() -> void:
 	ToolMenu.connect("change_tool",_change_tool)
@@ -23,8 +24,9 @@ func _move()->void:
 	if Input.is_action_pressed("select") and CardSelector.selected_card():
 		if not CardSelector.is_locked:
 			_inspect_card()
+			shift = inspected_card.global_position - get_global_mouse_position()
 		
-		inspected_card.global_position = get_global_mouse_position()
+		inspected_card.global_position = get_global_mouse_position() + shift
 		
 	elif Input.is_action_just_released("select"):
 		CardSelector._change_lock(false)
