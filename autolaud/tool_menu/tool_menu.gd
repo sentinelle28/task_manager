@@ -31,7 +31,9 @@ func _on_del_link_button_pressed() -> void:
 	
 func _reset_tool()->void:
 	CardCreator._reset()
-	
+	$new_panel.hide()
+	$del_panel.hide()
+	$FilePanel.hide()
 
 
 func _on_edit_button_pressed() -> void:
@@ -68,3 +70,18 @@ func _change_tool(value:int)->void:
 
 func get_current_tool()->int:
 	return current_tool
+
+
+func _on_new_button_toggled(toggled_on: bool) -> void:
+	_reset_tool()
+	$new_panel.visible = toggled_on
+
+
+func _on_del_button_toggled(toggled_on: bool) -> void:
+	_reset_tool()
+	$del_panel.visible = toggled_on
+
+
+func _on_file_button_toggled(toggled_on: bool) -> void:
+	_reset_tool()
+	$FilePanel.visible = toggled_on
