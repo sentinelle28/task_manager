@@ -20,6 +20,8 @@ func _set_saving()->void:
 func _verify_path()->void:
 	if ".save" not in get_current_path():
 		Path = get_current_path() + ".save"
+	else:
+		Path = get_current_path()
 
 func _normal_procedure()->void:
 	_verify_path()
