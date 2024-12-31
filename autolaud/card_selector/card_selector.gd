@@ -1,13 +1,19 @@
 extends Node
 
+@warning_ignore("unused_signal")
 signal card_selected(CardTemplate)
 var inspected_card:CardTemplate
 var is_locked:bool = false
 
+
+
 func _upload_new_card(new_card:CardTemplate)->void:
 	if not is_locked:
+		if has_selected_card():
+			inspected_card._set_edit_property(false)
 		inspected_card = new_card
 		emit_signal("card_selected",new_card)
+		inspected_card._set_edit_property(true)
 
 func get_current_card()->CardTemplate:
 	return inspected_card
@@ -22,5 +28,8 @@ func _change_lock(value:bool)->void:
 func _reset_card()->void:
 	inspected_card = null
 	
-func selected_card()->bool:
+func has_selected_card()->bool:
 	return inspected_card != null
+
+func _process(_delta: float) -> void:
+	CardMovement._movement_procedure()

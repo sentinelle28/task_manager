@@ -1,5 +1,5 @@
 extends Node
-
+@warning_ignore("unused_signal")
 signal change_path
 var file_path:String = "user://canvas.save"
 

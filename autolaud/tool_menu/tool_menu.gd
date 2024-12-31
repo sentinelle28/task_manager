@@ -1,8 +1,12 @@
 extends CanvasLayer
 
 var current_tool:int = 0
+
+@warning_ignore("unused_signal")
 signal change_tool
+@warning_ignore("unused_signal")
 signal saving
+@warning_ignore("unused_signal")
 signal loading
 
 var is_mouse_in:bool = false
@@ -37,9 +41,6 @@ func _reset_tool()->void:
 	$del_panel.hide()
 	$FilePanel.hide()
 
-
-func _on_edit_button_pressed() -> void:
-	_change_tool(1)
 
 
 func _on_move_button_pressed() -> void:

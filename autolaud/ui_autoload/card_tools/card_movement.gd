@@ -17,17 +17,22 @@ func _inspect_card()->void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if can_drag:
+		_movement_procedure()
+
+func _movement_procedure()->void:
+	if can_move():
 		_move()
-
-
-func _move()->void:
-	if Input.is_action_pressed("select") and CardSelector.selected_card():
-		if not CardSelector.is_locked:
-			_inspect_card()
-			shift = inspected_card.global_position - get_global_mouse_position()
-		
-		inspected_card.global_position = get_global_mouse_position() + shift
-		
 	elif Input.is_action_just_released("select"):
 		CardSelector._change_lock(false)
 		CardSelector._reset_card()
+
+
+func can_move()->bool:
+	return Input.is_action_pressed("select") and CardSelector.has_selected_card()
+
+func _move()->void:
+	if not CardSelector.is_locked:
+		_inspect_card()
+		shift = inspected_card.global_position - get_global_mouse_position()
+	inspected_card.global_position = get_global_mouse_position() + shift
+	

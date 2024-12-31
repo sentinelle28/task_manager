@@ -35,3 +35,6 @@ func _on_card_body_mouse_entered() -> void:
 
 func _on_card_body_mouse_exited() -> void:
 	is_mouse_in = false
+
+func _set_edit_property(value:bool)->void:
+	$card_body._change_edit(value)

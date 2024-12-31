@@ -14,6 +14,13 @@ func _change_edit_property()->void:
 		$TextEdit.editable = false
 		$TextEdit.mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
 
+func _change_edit(value:bool)->void:
+	$TextEdit.editable = value
+	if value:
+		$TextEdit.mouse_filter = MouseFilter.MOUSE_FILTER_STOP
+	else:
+		$TextEdit.mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
+
 func _set_color(color:Color):
 	modulate = color
 	
