@@ -93,7 +93,6 @@ offset_left = 232.0
 offset_top = 8.0
 offset_right = 272.0
 offset_bottom = 40.0
-toggle_mode = true
 text = "+"
 
 [node name="DelButton" type="Button" parent="ToolMenu"]
@@ -102,7 +101,6 @@ offset_left = 288.0
 offset_top = 8.0
 offset_right = 328.0
 offset_bottom = 40.0
-toggle_mode = true
 text = "Del"
 
 [node name="FileButton" type="Button" parent="ToolMenu"]
@@ -111,7 +109,6 @@ offset_left = 344.0
 offset_top = 8.0
 offset_right = 384.0
 offset_bottom = 40.0
-toggle_mode = true
 text = "File"
 
 [node name="new_panel" type="Panel" parent="."]
@@ -216,9 +213,10 @@ text = "Load"
 [connection signal="pressed" from="ToolMenu/MoveButton" to="." method="_on_move_button_pressed"]
 [connection signal="pressed" from="ToolMenu/ScaleButton" to="." method="_on_scale_button_pressed"]
 [connection signal="pressed" from="ToolMenu/CloseBUtton" to="." method="_on_close_b_utton_pressed"]
+[connection signal="button_down" from="ToolMenu/NewButton" to="." method="_on_new_button_button_down"]
 [connection signal="toggled" from="ToolMenu/NewButton" to="." method="_on_new_button_toggled"]
-[connection signal="toggled" from="ToolMenu/DelButton" to="." method="_on_del_button_toggled"]
-[connection signal="toggled" from="ToolMenu/FileButton" to="." method="_on_file_button_toggled"]
+[connection signal="button_down" from="ToolMenu/DelButton" to="." method="_on_del_button_button_down"]
+[connection signal="button_down" from="ToolMenu/FileButton" to="." method="_on_file_button_button_down"]
 [connection signal="pressed" from="new_panel/CreateLinkButton" to="." method="_on_create_link_button_pressed"]
 [connection signal="pressed" from="new_panel/CreateCardButton" to="." method="_on_create_card_button_pressed"]
 [connection signal="pressed" from="del_panel/DelLinkButton" to="." method="_on_del_link_button_pressed"]

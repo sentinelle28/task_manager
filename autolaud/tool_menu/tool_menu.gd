@@ -72,16 +72,22 @@ func get_current_tool()->int:
 	return current_tool
 
 
-func _on_new_button_toggled(toggled_on: bool) -> void:
+
+
+func _on_new_button_button_down() -> void:
+	var is_pressed:bool = $new_panel.visible
 	_reset_tool()
-	$new_panel.visible = toggled_on
+	$new_panel.visible = not is_pressed
 
 
-func _on_del_button_toggled(toggled_on: bool) -> void:
+func _on_del_button_button_down() -> void:
+	var is_pressed:bool = $del_panel.visible
 	_reset_tool()
-	$del_panel.visible = toggled_on
+	$del_panel.visible = not is_pressed
 
 
-func _on_file_button_toggled(toggled_on: bool) -> void:
+func _on_file_button_button_down() -> void:
+	var is_pressed:bool = $FilePanel.visible
 	_reset_tool()
-	$FilePanel.visible = toggled_on
+	$FilePanel.visible = not is_pressed
+	
