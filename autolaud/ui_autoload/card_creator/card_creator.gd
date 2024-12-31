@@ -25,8 +25,10 @@ func _add_link_anchor(card:CardTemplate)->void:
 	if is_waiting_for_card:
 		if len(cards) != 2 and not card in cards:
 			cards.append(card)
+			PrelinkShower._custom_show()
 			if len(cards) == 2:
 				_add_link()
+				PrelinkShower._reset()
 
 func _add_link()->void:
 	var new_link:Link = Link.new()
@@ -39,6 +41,7 @@ func _reset()->void:
 	is_waiting_for_card = false
 	is_waiting_to_place_card = false
 	cards.clear()
+	PrelinkShower._reset()
 
 func _process(_delta: float) -> void:
 	if is_waiting_to_place_card:

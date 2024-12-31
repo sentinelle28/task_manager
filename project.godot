@@ -27,6 +27,7 @@ CardDel="*res://autolaud/ui_autoload/card_tools/card_del.tscn"
 CardMovement="*res://autolaud/ui_autoload/card_tools/card_movement.gd"
 CardScaler="*res://autolaud/ui_autoload/card_tools/card_scaler.gd"
 GlobalFileDialog="*res://autolaud/file_related/file_dialog.tscn"
+PrelinkShower="*res://autolaud/ui_autoload/prelinkshower/prelink_shower.tscn"
 
 [display]
 
