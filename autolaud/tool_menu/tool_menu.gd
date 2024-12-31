@@ -5,6 +5,8 @@ signal change_tool
 signal saving
 signal loading
 
+var is_mouse_in:bool = false
+
 func _on_open_button_pressed() -> void:
 	$OpenMenu.hide()
 	$ToolMenu.show()
@@ -91,3 +93,14 @@ func _on_file_button_button_down() -> void:
 	_reset_tool()
 	$FilePanel.visible = not is_pressed
 	
+
+
+func _on_tool_menu_mouse_entered() -> void:
+	is_mouse_in = true
+
+
+func _on_tool_menu_mouse_exited() -> void:
+	is_mouse_in = false
+
+func is_interfering()->bool:
+	return is_mouse_in

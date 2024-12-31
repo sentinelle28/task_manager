@@ -45,5 +45,5 @@ func _reset()->void:
 
 func _process(_delta: float) -> void:
 	if is_waiting_to_place_card:
-		if Input.is_action_just_pressed("select"):
+		if Input.is_action_just_pressed("select") and not ToolMenu.is_interfering():
 			_create_card()
