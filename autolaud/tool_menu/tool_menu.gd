@@ -14,12 +14,29 @@ var is_mouse_in:bool = false
 
 func _process(_delta: float) -> void:
 	_repeat()
+	_save()
+	_load()
+	_save_as()
 	
 func _repeat()->void:
 	if Input.is_action_just_pressed("repeat"):
 		is_on_repeat_mode = not is_on_repeat_mode
 
-
+func _save()->void:
+	if Input.is_action_just_pressed("quick_save"):
+		_change_tool(0)
+		emit_signal("saving")
+	
+func _load()->void:
+	if Input.is_action_just_pressed("quick_load"):
+		_change_tool(0)
+		emit_signal("loading")
+		
+func _save_as()->void:
+	if Input.is_action_just_pressed("save_as"):
+		_change_tool(0)
+		Filerelated._reset()
+		emit_signal("saving")
 
 func _on_open_button_pressed() -> void:
 	$OpenMenu.hide()
