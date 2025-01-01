@@ -9,6 +9,14 @@ var is_waiting_to_place_card:bool = false
 
 func _ready() -> void:
 	CardSelector.connect("card_selected",_add_link_anchor)
+	ToolMenu.connect("change_tool",_change_tool)
+	
+func _change_tool()->void:
+	if ToolMenu.get_current_tool() == 4:
+		_create_link()
+	elif ToolMenu.get_current_tool() == 5:
+		_queue_card()
+	
 func _queue_card()->void:
 	is_waiting_to_place_card = true
 

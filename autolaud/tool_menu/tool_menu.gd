@@ -31,12 +31,9 @@ func _on_close_b_utton_pressed() -> void:
 
 func _on_create_link_button_pressed() -> void:
 	_change_tool(4)
-	CardCreator._create_link()
-
 
 func _on_create_card_button_pressed() -> void:
 	_change_tool(5)
-	CardCreator._queue_card()
 	
 
 
