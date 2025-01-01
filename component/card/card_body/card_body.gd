@@ -1,6 +1,7 @@
 extends Panel
 
 const MIN_FONT_SIZE:int = 10
+const NORMAL_FONT_SIZE:int = 12
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ToolMenu.connect("change_tool",_change_edit_property)
@@ -29,6 +30,8 @@ func get_color()->Color:
 
 func _update_text_size()->void:
 	var new_font_size:int = (get_parent().scale.x + get_parent().scale.y)/2
+	new_font_size *= -NORMAL_FONT_SIZE
+	new_font_size += 36
 	if new_font_size < MIN_FONT_SIZE:
 		new_font_size = MIN_FONT_SIZE
 	add_theme_font_size_override(self.name,new_font_size)
