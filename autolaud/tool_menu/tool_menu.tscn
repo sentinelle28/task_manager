@@ -225,7 +225,6 @@ text = "Load"
 [connection signal="button_down" from="ToolMenu/NewButton" to="." method="_on_new_button_button_down"]
 [connection signal="button_down" from="ToolMenu/DelButton" to="." method="_on_del_button_button_down"]
 [connection signal="button_down" from="ToolMenu/FileButton" to="." method="_on_file_button_button_down"]
-[connection signal="color_changed" from="ToolMenu/ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
 [connection signal="pressed" from="new_panel/CreateLinkButton" to="." method="_on_create_link_button_pressed"]
 [connection signal="pressed" from="new_panel/CreateCardButton" to="." method="_on_create_card_button_pressed"]
 [connection signal="pressed" from="del_panel/DelLinkButton" to="." method="_on_del_link_button_pressed"]
