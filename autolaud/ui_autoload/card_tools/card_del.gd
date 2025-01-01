@@ -9,6 +9,7 @@ func _ready() -> void:
 	hide()
 
 func _change_tool()->void:
+	hide()
 	is_selected = ToolMenu.get_current_tool() == 7
 	
 func _select_card(card:CardTemplate)->void:
