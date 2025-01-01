@@ -3,6 +3,10 @@ extends Node
 signal change_path
 var file_path:String
 
+func is_path_valid()->bool:
+	return FileAccess.file_exists(file_path)
+
+
 func _set_file_path(value:String)->void:
 	file_path = value
 	emit_signal("change_path")

@@ -7,7 +7,7 @@ func _ready() -> void:
 func _show_with_text(text:String)->void:
 	show()
 	title = text
-	if Filerelated.file_path != null:
+	if Filerelated.is_path_valid():
 		_normal_procedure()
 		hide()
 
@@ -21,8 +21,8 @@ func _set_saving()->void:
 	file_mode = FileMode.FILE_MODE_SAVE_FILE
 
 func _verify_path()->void:
-	if ".save" not in get_current_path():
-		Path = get_current_path() + ".save"
+	if ".stms" not in get_current_path():
+		Path = get_current_path() + ".stms"
 	else:
 		Path = get_current_path()
 
