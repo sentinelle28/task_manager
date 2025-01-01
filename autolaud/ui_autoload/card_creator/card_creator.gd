@@ -37,6 +37,7 @@ func _add_link_anchor(card:CardTemplate)->void:
 			if len(cards) == 2:
 				_add_link()
 				PrelinkShower._reset()
+				ToolMenu._end_tool_procedure()
 
 func _add_link()->void:
 	var new_link:Link = Link.new()
@@ -56,3 +57,4 @@ func _process(_delta: float) -> void:
 	if is_waiting_to_place_card:
 		if Input.is_action_just_pressed("select") and not ToolMenu.is_interfering():
 			_create_card()
+			ToolMenu._end_tool_procedure()

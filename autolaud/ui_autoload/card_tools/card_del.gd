@@ -25,6 +25,7 @@ func _on_button_pressed() -> void:
 		_verify_link()
 		hide()
 		CardSelector._del_card()
+		ToolMenu._end_tool_procedure()
 
 
 func _verify_link()->void:

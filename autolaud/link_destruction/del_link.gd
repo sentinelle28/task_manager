@@ -42,4 +42,6 @@ func _reset()->void:
 
 func _on_pressed() -> void:
 	_del_link()
+	hide()
+	ToolMenu._end_tool_procedure()
 	

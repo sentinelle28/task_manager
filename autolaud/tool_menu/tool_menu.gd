@@ -9,6 +9,7 @@ signal saving
 @warning_ignore("unused_signal")
 signal loading
 
+var is_on_repeat_mode:bool = true
 var is_mouse_in:bool = false
 
 func _process(_delta: float) -> void:
@@ -16,7 +17,7 @@ func _process(_delta: float) -> void:
 	
 func _repeat()->void:
 	if Input.is_action_just_pressed("repeat"):
-		_change_tool(current_tool)
+		is_on_repeat_mode = not is_on_repeat_mode
 
 
 
@@ -115,3 +116,9 @@ func is_interfering()->bool:
 
 func get_current_color()->Color:
 	return $ToolMenu/ColorPickerButton.color
+
+func _end_tool_procedure()->void:
+	if is_on_repeat_mode:
+		_change_tool(current_tool)
+	else:
+		_change_tool(0)
