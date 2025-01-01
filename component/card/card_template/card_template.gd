@@ -38,3 +38,7 @@ func _on_card_body_mouse_exited() -> void:
 
 func _set_edit_property(value:bool)->void:
 	$card_body._change_edit(value)
+
+func _set_c_scale(new_scale:Vector2)->void:
+	scale = new_scale
+	$card_body._update_text_size()

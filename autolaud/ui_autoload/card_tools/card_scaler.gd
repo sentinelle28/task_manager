@@ -32,7 +32,7 @@ func _scale()->void:
 			current_scale = Vector2(med,med)
 			
 		current_scale = get_clamp_scale(current_scale)
-		inspected_card.set_scale(current_scale)
+		inspected_card._set_c_scale(current_scale)
 		last_pos = get_global_mouse_position()
 		
 	elif Input.is_action_just_released("select"):
