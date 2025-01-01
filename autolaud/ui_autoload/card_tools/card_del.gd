@@ -15,6 +15,8 @@ func _select_card(card:CardTemplate)->void:
 	if is_selected:
 		inspected_card = card
 		visible = inspected_card!=null
+		if visible:
+			global_position = inspected_card.get_anchor()
 
 
 func _on_button_pressed() -> void:
