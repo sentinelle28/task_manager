@@ -11,6 +11,15 @@ signal loading
 
 var is_mouse_in:bool = false
 
+func _process(_delta: float) -> void:
+	_repeat()
+	
+func _repeat()->void:
+	if Input.is_action_just_pressed("repeat"):
+		_change_tool(current_tool)
+
+
+
 func _on_open_button_pressed() -> void:
 	$OpenMenu.hide()
 	$ToolMenu.show()
@@ -33,6 +42,7 @@ func _on_create_card_button_pressed() -> void:
 
 func _on_del_link_button_pressed() -> void:
 	_change_tool(6)
+	
 	
 	
 func _reset_tool()->void:
