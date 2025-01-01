@@ -4,12 +4,13 @@
 
 [node name="PrelinkShower" type="Node2D"]
 visible = false
-z_index = 2
+z_index = -1
+rotation = 0.785398
 script = ExtResource("1_duhfs")
 
 [node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 24.0
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
 color = Color(1, 0, 0, 1)

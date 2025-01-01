@@ -6,6 +6,11 @@ func _reset()->void:
 func _custom_show()->void:
 	show()
 	_update_pos()
+	scale = CardSelector.get_current_card().scale
+
+
+func _update_scale()->void:
+	pass
 
 func _update_pos()->void:
 	global_position = CardSelector.get_current_card().get_middle()
