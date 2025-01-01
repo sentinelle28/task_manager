@@ -5,8 +5,11 @@ func _ready() -> void:
 	current_dir = "C:\\Users"
 
 func _show_with_text(text:String)->void:
-	show	()
+	show()
 	title = text
+	if Filerelated.file_path != null:
+		_normal_procedure()
+		hide()
 
 func _on_confirmed() -> void:
 	_normal_procedure()
