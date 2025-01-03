@@ -18,6 +18,12 @@ func _process(_delta: float) -> void:
 	_check_load()
 	_check_save_as()
 	_check_escape()
+	_check_toggle_zoom()
+	
+func _check_toggle_zoom()->void:
+	if Input.is_action_just_pressed("change_zoom_lock"):
+		UserInputStats._set_scroll_lock(not UserInputStats.get_scroll_lock())
+
 	
 func _check_repeat()->void:
 	if Input.is_action_just_pressed("repeat"):

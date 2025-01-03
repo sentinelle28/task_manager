@@ -14,9 +14,6 @@ func _upload_new_card(new_card:CardTemplate)->void:
 		inspected_card = new_card
 		emit_signal("card_selected",new_card)
 		inspected_card._set_edit_property(true)
-		UserInputStats._set_scroll_lock(true)
-	else:
-		UserInputStats._set_scroll_lock(false)
 
 func get_current_card()->CardTemplate:
 	return inspected_card
@@ -36,16 +33,12 @@ func has_selected_card()->bool:
 
 func _process(_delta: float) -> void:
 	_do_card_movement()
-	_check_toggle_zoom()
 	_check_update_color()
 
 func _do_card_movement()->void:
 	if ToolMenu.current_tool == 0:
 		CardMovement._movement_procedure()
 
-func _check_toggle_zoom()->void:
-	if Input.is_action_just_pressed("escape") and has_selected_card():
-		UserInputStats._set_scroll_lock(not UserInputStats.get_scroll_lock())
 		
 func _check_update_color()->void:
 	if Input.is_action_just_pressed("create") and has_selected_card():
