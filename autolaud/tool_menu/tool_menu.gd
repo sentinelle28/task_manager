@@ -13,30 +13,35 @@ var is_on_repeat_mode:bool = true
 var is_mouse_in:bool = false
 
 func _process(_delta: float) -> void:
-	_repeat()
-	_save()
-	_load()
-	_save_as()
+	_check_repeat()
+	_check_save()
+	_check_load()
+	_check_save_as()
+	_check_escape()
 	
-func _repeat()->void:
+func _check_repeat()->void:
 	if Input.is_action_just_pressed("repeat"):
 		is_on_repeat_mode = not is_on_repeat_mode
 
-func _save()->void:
+func _check_save()->void:
 	if Input.is_action_just_pressed("quick_save"):
 		_change_tool(0)
 		emit_signal("saving")
 	
-func _load()->void:
+func _check_load()->void:
 	if Input.is_action_just_pressed("quick_load"):
 		_change_tool(0)
 		emit_signal("loading")
 		
-func _save_as()->void:
+func _check_save_as()->void:
 	if Input.is_action_just_pressed("save_as"):
 		_change_tool(0)
 		Filerelated._reset()
 		emit_signal("saving")
+		
+func _check_escape()->void:
+	if Input.is_action_just_pressed("escape") and current_tool != 0:
+		_change_tool(0)
 
 func _on_open_button_pressed() -> void:
 	$OpenMenu.hide()
