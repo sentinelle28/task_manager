@@ -47,9 +47,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -48.0
-offset_top = -48.0
+offset_top = -56.0
 offset_right = 48.0
-offset_bottom = 48.0
+offset_bottom = 56.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -57,4 +57,6 @@ theme = SubResource("Theme_vvmj8")
 placeholder_text = "content"
 editable = false
 wrap_mode = 1
-scroll_past_end_of_file = true
+scroll_smooth = true
+
+[connection signal="text_changed" from="TextEdit" to="." method="_on_text_edit_text_changed"]

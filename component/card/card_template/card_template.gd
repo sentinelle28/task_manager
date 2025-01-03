@@ -25,10 +25,10 @@ func _inspect()->void:
 		CardSelector._upload_new_card(self)
 		
 func get_text()->String:
-	return $card_body/TextEdit.text
+	return $card_body.get_text()
 	
 func _set_text(new_text:String)->void:
-	$card_body/TextEdit.text = new_text
+	$card_body._set_text(new_text)
 
 func _on_card_body_mouse_entered() -> void:
 	is_mouse_in = true
