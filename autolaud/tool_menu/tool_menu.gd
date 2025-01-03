@@ -144,3 +144,7 @@ func _end_tool_procedure()->void:
 		_change_tool(current_tool)
 	else:
 		_change_tool(0)
+
+
+func _on_color_picker_button_pressed() -> void:
+	_change_tool(9)
