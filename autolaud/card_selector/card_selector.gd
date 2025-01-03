@@ -36,16 +36,16 @@ func has_selected_card()->bool:
 
 func _process(_delta: float) -> void:
 	_do_card_movement()
-	_check_unlock_zoom()
+	_check_toggle_zoom()
 	_check_update_color()
 
 func _do_card_movement()->void:
 	if ToolMenu.current_tool == 0:
 		CardMovement._movement_procedure()
 
-func _check_unlock_zoom()->void:
+func _check_toggle_zoom()->void:
 	if Input.is_action_just_pressed("escape") and has_selected_card():
-		UserInputStats._set_scroll_lock(false)
+		UserInputStats._set_scroll_lock(not UserInputStats.get_scroll_lock())
 		
 func _check_update_color()->void:
 	if Input.is_action_just_pressed("create") and has_selected_card():
