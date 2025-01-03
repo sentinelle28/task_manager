@@ -14,6 +14,9 @@ func _upload_new_card(new_card:CardTemplate)->void:
 		inspected_card = new_card
 		emit_signal("card_selected",new_card)
 		inspected_card._set_edit_property(true)
+		UserInputStats._set_scroll_lock(true)
+	else:
+		UserInputStats._set_scroll_lock(false)
 
 func get_current_card()->CardTemplate:
 	return inspected_card
