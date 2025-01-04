@@ -39,9 +39,8 @@ func _check_load()->void:
 		
 func _check_save_as()->void:
 	if Input.is_action_just_pressed("save_as"):
-		_change_tool(0)
 		Filerelated._reset()
-		emit_signal("saving")
+		_do_save_procedure()
 		
 func _check_escape()->void:
 	if Input.is_action_just_pressed("escape") and current_tool != 0:
@@ -90,10 +89,12 @@ func _on_del_card_button_pressed() -> void:
 
 
 func _on_save_button_pressed() -> void:
+	
 	_do_save_procedure()
 
 
 func _on_load_button_pressed() -> void:
+	Filerelated._reset()
 	_do_load_procedure()
 
 
