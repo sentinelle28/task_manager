@@ -7,6 +7,14 @@ var array_of_link:Array[LinkSave] = []
 var is_queued_for_loading:bool = false
 var is_queued_for_saving:bool = false
 
+
+func _process(_delta: float) -> void:
+	_try_new()
+	
+func _try_new()->void:
+	if Input.is_action_just_pressed("new"):
+		_init_save()
+		_del_board()
 	
 
 func _ready() -> void:
