@@ -31,13 +31,11 @@ func _check_repeat()->void:
 
 func _check_save()->void:
 	if Input.is_action_just_pressed("quick_save"):
-		_change_tool(0)
-		emit_signal("saving")
+		_do_save_procedure()
 	
 func _check_load()->void:
 	if Input.is_action_just_pressed("quick_load"):
-		_change_tool(0)
-		emit_signal("loading")
+		_do_load_procedure()
 		
 func _check_save_as()->void:
 	if Input.is_action_just_pressed("save_as"):
@@ -92,15 +90,25 @@ func _on_del_card_button_pressed() -> void:
 
 
 func _on_save_button_pressed() -> void:
-	emit_signal("saving")
+	_do_save_procedure()
 
 
 func _on_load_button_pressed() -> void:
-	emit_signal("loading")
+	_do_load_procedure()
 
 
 func _on_select_tool_pressed() -> void:
 	_change_tool(0)
+
+func _do_load_procedure()->void:
+	_change_tool(0)
+	emit_signal("loading")
+
+
+func _do_save_procedure()->void:
+	_change_tool(0)
+	emit_signal("saving")
+
 
 func _change_tool(value:int)->void:
 	_reset_tool()
