@@ -101,7 +101,6 @@ func get_links()->Array[LinkSave]:
 
 
 func _del_board()->void:
-	
 	if $card_stocker.get_child_count() > 0:
 		for child:CardTemplate in $card_stocker.get_children():
 			$card_stocker.remove_child(child)

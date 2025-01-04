@@ -22,9 +22,9 @@ func _process(_delta: float) -> void:
 func _movement_procedure()->void:
 	if can_move():
 		_move()
-	elif Input.is_action_just_released("select"):
+	elif Input.is_action_just_released("select") and CardSelector.is_locked:
 		CardSelector._change_lock(false)
-		CardSelector._reset_card()
+		CardSelector._reset_card(CardSelector.inspected_card)
 
 
 func can_move()->bool:

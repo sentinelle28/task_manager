@@ -4,6 +4,14 @@ class_name CardTemplate
 var is_mouse_in:bool = false
 @export var text:String
 
+func _ready() -> void:
+	CardSelector.connect("card_selected",_update_card_state)
+
+func _update_card_state(card:CardTemplate)->void:
+	if $card_body.is_off():
+		if card != self:
+			_set_edit_property(false)
+
 func _set_color(color:Color)->void:
 	$card_body._set_color(color)
 	
@@ -28,7 +36,7 @@ func get_text()->String:
 	return $card_body.get_text()
 	
 func _set_text(new_text:String)->void:
-	$card_body._set_text(new_text)
+	$card_body._exit_save_state(new_text)
 
 func _on_card_body_mouse_entered() -> void:
 	is_mouse_in = true

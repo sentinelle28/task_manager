@@ -35,9 +35,9 @@ func _scale()->void:
 		inspected_card._set_c_scale(current_scale)
 		last_pos = get_global_mouse_position()
 		
-	elif Input.is_action_just_released("select"):
+	elif Input.is_action_just_released("select") and CardSelector.is_locked:
 		CardSelector._change_lock(false)
-		CardSelector._reset_card()
+		CardSelector._reset_card(CardSelector.inspected_card)
 		
 func get_clamp_scale(new_scale:Vector2)->Vector2:
 	return new_scale.clamp(Vector2(0.1,0.1),Vector2(10,10))

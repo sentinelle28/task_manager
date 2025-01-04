@@ -9,8 +9,6 @@ var is_locked:bool = false
 
 func _upload_new_card(new_card:CardTemplate)->void:
 	if not is_locked:
-		if has_selected_card():
-			inspected_card._set_edit_property(false)
 		inspected_card = new_card
 		emit_signal("card_selected",new_card)
 		inspected_card._set_edit_property(true)
@@ -25,8 +23,11 @@ func _del_card()->void:
 func _change_lock(value:bool)->void:
 	is_locked = value
 
-func _reset_card()->void:
-	inspected_card = null
+func _reset_card(card_possible:CardTemplate)->void:
+	if card_possible == inspected_card and not is_locked and has_selected_card():
+		inspected_card = null
+		
+		
 	
 func has_selected_card()->bool:
 	return inspected_card != null
